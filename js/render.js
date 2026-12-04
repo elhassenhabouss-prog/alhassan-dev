@@ -35,9 +35,10 @@
     return a;
   }
 
-  function status(key) {
+  function status(key, version) {
     var p = el('p', 'status status--' + key);
     p.append(el('span', 'visually-hidden', AD.t('products.status') + ': '), AD.t('status.' + key));
+    if (version) p.append(' ', el('bdi', null, version));
     return p;
   }
 
@@ -59,7 +60,8 @@
     var info = el('div', 'product__info');
     info.append(heading(product));
     if (product.tagline) info.append(el('p', 'product__tagline', pick(product.tagline)));
-    info.append(status(product.status), el('p', 'product__text', pick(product.description)));
+    info.append(status(product.status, product.version), el('p', 'product__text', pick(product.description)));
+    if (product.note) info.append(el('p', 'product__text product__note', pick(product.note)));
 
     var areas = product.areas && (product.areas[AD.lang] || product.areas.ar);
     if (areas && areas.length) {

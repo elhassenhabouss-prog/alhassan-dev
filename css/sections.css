@@ -41,6 +41,7 @@
 .product__tagline { margin-block-start: 0.5rem; font-size: var(--text-xl); font-weight: 500; line-height: 1.4; }
 .product .status { margin-block: 1.25rem; }
 .product__text { max-width: 38rem; color: var(--ink-soft); }
+.product__note { margin-block-start: 0.75rem; font-size: var(--text-sm); }
 .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; width: 100%; margin-block-start: 1.75rem; }
 .areas li { padding-block: 0.7rem; border-block-start: 1px solid var(--line); font-weight: 500; }
 .product .button { margin-block-start: 2rem; }

@@ -1,0 +1,67 @@
+/* Navy, emerald and a calm white. Change the identity here. */
+:root {
+  --navy-950: #0A1524;
+  --navy-900: #0E1B2E;
+  --navy-800: #15263D;
+  --navy-700: #1F3450;
+  --emerald: #10B981;
+  --calm-white: #F5F7F6;
+
+  color-scheme: light;
+  --bg: var(--calm-white);
+  --surface: #FFFFFF;
+  --sunken: #E9EEEC;
+  --ink: #0E1B2E;
+  --ink-soft: #52617A;
+  --line: #DDE4E1;
+  --control-line: #7C8A9E;
+  --accent-text: #047857;
+  --danger: #B42318;
+  --danger-bg: #FBEAE8;
+  --warning: #92400E;
+  --solid: var(--navy-900);      /* main action */
+  --solid-ink: #FFFFFF;
+  --solid-hover: var(--navy-700);
+  --shade: rgb(10 21 36 / 0.55);
+
+  --font: "IBM Plex Sans Arabic", "Segoe UI", "Noto Sans Arabic", "Geeza Pro", Tahoma, system-ui, sans-serif;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.1875rem;
+  --text-xl: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --text-figure: clamp(2.375rem, 1.6rem + 3.4vw, 3.75rem);
+  --radius: 6px;
+  --radius-lg: 12px;
+  --gutter: max(clamp(1rem, 3.5vw, 2.5rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --side: 15.5rem;
+  --bar: 4.25rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: var(--navy-950);
+  --surface: #111F33;
+  --sunken: #1A2C45;
+  --ink: #EEF3F1;
+  --ink-soft: #A3B1C4;
+  --line: #22354F;
+  --control-line: #6F829C;
+  --accent-text: #34D399;
+  --danger: #FCA19A;
+  --danger-bg: #3A1D22;
+  --warning: #FBBF77;
+  --solid: var(--emerald);
+  --solid-ink: #06121F;
+  --solid-hover: #34D399;
+  --shade: rgb(3 8 15 / 0.7);
+}
+
+/* Surfaces that stay navy in both themes. */
+.side, .balance {
+  --ink: #F5F7F6;
+  --ink-soft: #AFBCCD;
+  --line: #2A405E;
+  --control-line: #7F92AC;
+  --accent-text: #34D399;
+}

@@ -46,6 +46,6 @@ AD.i18n.ar = {
   'about.progressText': 'تحسينات متدرجة ومدروسة، موثقة في سجل الإصدارات.',
   'footer.rights': 'جميع الحقوق محفوظة.',
   'status.development': 'قيد التطوير',
-  'status.beta': 'نسخة تجريبية',
+  'status.beta': 'إصدار تجريبي',
   'status.live': 'متاح'
 };

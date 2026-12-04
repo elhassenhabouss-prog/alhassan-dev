@@ -1,2 +1,83 @@
-# alhassan-dev
-Professional application development and testing
+# ALHASSAN DEV
+
+الموقع الرئيسي لمنصة ALHASSAN DEV: منصة مستقلة لعرض المنتجات الرقمية والمشاريع البرمجية، بالعربية والفرنسية والإنجليزية.
+
+الرابط: <https://elhassenhabouss-prog.github.io/alhassan-dev/>
+
+الموقع مكتوب بـ HTML وCSS وJavaScript فقط، دون مكتبات أو خطوة بناء أو خدمات خارجية. ما في المستودع هو ما يُنشر على GitHub Pages.
+
+## المعاينة المحلية
+
+أسرع طريقة: افتح `index.html` في المتصفح مباشرة.
+
+ولمحاكاة مسار GitHub Pages نفسه على Windows، دون تثبيت أي برنامج:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/serve.ps1
+```
+
+ثم افتح <http://localhost:8080/alhassan-dev/>. لإيقاف الخادم اضغط `Ctrl+C`، ولتغيير المنفذ أضف `-Port 9000`.
+
+## هيكلة الملفات
+
+```text
+index.html            هيكل الصفحة ونصوصها العربية الافتراضية وبيانات المشاركة
+data/
+  products.js         المنتجات
+  projects.js         المشاريع
+css/
+  tokens.css          الألوان والمظهران والخطوط والمسافات
+  fonts.css           تعريف الخطوط المستضافة محليًا
+  base.css            القواعد العامة
+  components.css      الشعار والأزرار والشريط العلوي والتذييل
+  sections.css        أقسام الصفحة
+js/
+  boot.js             يطبّق اللغة والمظهر المحفوظين قبل ظهور الصفحة
+  i18n/               نصوص الواجهة: ar.js وfr.js وen.js
+  language.js         الترجمة واتجاه الصفحة
+  theme.js            المظهر الفاتح والداكن
+  navigation.js       قائمة الهاتف وتمييز القسم الحالي
+  visuals.js          الرسوم الخاصة بالمنتجات (SVG)
+  render.js           بناء قائمتي المنتجات والمشاريع من البيانات
+  main.js             نقطة التشغيل
+assets/               الخطوط ورخصها، والأيقونات، وصورة المشاركة
+tools/                خادم المعاينة ومصدر صورة المشاركة (لا يستخدمهما الموقع)
+```
+
+## إضافة منتج
+
+أضف عنصرًا إلى المصفوفة في `data/products.js`. ترتيب العناصر هو ترتيب ظهورها.
+
+```js
+{
+  id: 'my-product',            // معرّف فريد بالحروف اللاتينية
+  status: 'development',       // development أو beta أو live
+  url: null,                   // رابط التطبيق، أو null ما دام غير متاح
+  visual: null,                // اسم رسم من js/visuals.js، أو null
+  name: { ar: '…', fr: '…', en: '…' },
+  altName: { ar: '…', fr: '…', en: '…' },      // اختياري: الاسم بالحرف الآخر
+  tagline: { ar: '…', fr: '…', en: '…' },      // اختياري
+  description: { ar: '…', fr: '…', en: '…' },
+  areas: { ar: ['…'], fr: ['…'], en: ['…'] },  // اختياري
+  visualNote: { ar: '…', fr: '…', en: '…' }    // اختياري: وصف الرسم
+}
+```
+
+زر «فتح التطبيق» يظهر تلقائيًا عند وضع رابط في `url`، ولا يظهر ما دامت قيمته `null`.
+
+## إضافة مشروع
+
+أضف عنصرًا إلى `data/projects.js`، والنموذج الكامل مكتوب في أعلى الملف. تختفي رسالة «لا توجد مشاريع» تلقائيًا عند إضافة أول مشروع.
+
+## تعديل النصوص
+
+- نصوص الواجهة في `js/i18n/`، ويجب أن تحتوي الملفات الثلاثة على المفاتيح نفسها.
+- النصوص العربية مكتوبة أيضًا في `index.html` لمحركات البحث ولمن عطّل JavaScript، فعدّلها في الموضعين.
+
+## النشر
+
+يُنشر الموقع من الفرع `main` عبر GitHub Pages، وكل المسارات نسبية. عند نقل الموقع إلى نطاق آخر، حدّث الروابط الكاملة في أعلى `index.html` (`canonical` و`og:url` و`og:image`).
+
+## الرخص
+
+خطّا IBM Plex Sans Arabic وInter مرخّصان وفق SIL Open Font License، ونصا الرخصتين في `assets/fonts/`.

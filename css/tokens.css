@@ -1,0 +1,59 @@
+/* Brand palette, themes, type and spacing. Change the identity here. */
+:root {
+  --black: #09090B;
+  --graphite: #18181B;
+  --white: #FAFAFA;
+  --emerald: #10B981;
+
+  /* Dark theme (default) */
+  color-scheme: dark;
+  --bg: var(--black);
+  --ink: var(--white);
+  --ink-soft: #A1A1AA;
+  --line: #2E2E33;
+  --accent: var(--emerald);
+  --accent-text: var(--emerald);   /* emerald for text and focus, AA on --bg */
+
+  --font: "Inter", "IBM Plex Sans Arabic", "Segoe UI", "Geeza Pro", "Noto Sans Arabic", Tahoma, system-ui, sans-serif;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: clamp(1.1875rem, 1.05rem + 0.5vw, 1.4375rem);
+  --text-xl: clamp(1.5rem, 1.2rem + 1.3vw, 2.25rem);
+  --text-2xl: clamp(2.125rem, 1.6rem + 2.4vw, 3.5rem);
+  --text-3xl: clamp(2.625rem, 0.9rem + 6.4vw, 6.5rem);
+  --leading-tight: 1.06;
+  --leading-body: 1.6;
+  --tracking-tight: -0.035em;
+
+  --gutter: max(clamp(1.25rem, 4.5vw, 4rem), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --page: 82rem;
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --header-height: 4.5rem;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: var(--white);
+  --ink: var(--black);
+  --ink-soft: #52525B;
+  --line: #D9D9DE;
+  --accent-text: #047857;
+}
+
+/* Arabic letters join and carry marks above and below: no tracking, more leading. */
+:root:lang(ar) {
+  --leading-tight: 1.3;
+  --leading-body: 1.8;
+  --tracking-tight: 0;
+}
+
+/* A band that stays graphite in both themes. */
+.on-graphite {
+  color-scheme: dark;
+  --bg: var(--graphite);
+  --ink: var(--white);
+  --ink-soft: #B4B4BC;
+  --line: #3A3A40;
+  --accent-text: var(--emerald);
+}
